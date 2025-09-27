@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productivity - To-Do</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header" aria-label="App header">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">🗂️</span>
+        <h1 class="title">Tasks</h1>
+      </div>
+      <div class="header-actions">
+        <button id="importBtn" class="btn secondary" aria-label="Import tasks">Import</button>
+        <button id="exportBtn" class="btn secondary" aria-label="Export tasks">Export</button>
+        <button id="authBtn" class="btn secondary" aria-label="Sign in">Sign In</button>
+        <button id="themeToggle" class="btn icon" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+      </div>
+    </header>
+
+    <section class="task-form" aria-labelledby="addTaskHeading">
+      <h2 id="addTaskHeading" class="sr-only">Add a new task</h2>
+      <input type="text" id="taskTitle" placeholder="Task title" aria-label="Task title">
+      <input type="text" id="taskNotes" placeholder="Notes (optional)" aria-label="Task notes">
+      <div class="row">
+        <input type="text" id="taskCategory" placeholder="Category / Label" aria-label="Category">
+        <select id="taskPriority" aria-label="Priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+      <div class="row">
+        <input type="date" id="taskDue" aria-label="Due date">
+        <input type="time" id="taskReminder" aria-label="Reminder time">
+      </div>
+      <div class="row">
+        <input type="text" id="taskSubtasks" placeholder="Subtasks (comma separated)" aria-label="Subtasks">
+      </div>
+      <button id="addTaskBtn" class="btn primary">Add Task</button>
+    </section>
+
+    <section class="controls" aria-label="Search and filters">
+      <input id="searchInput" type="text" placeholder="Search tasks..." aria-label="Search tasks">
+      <select id="filterStatus" aria-label="Filter by status">
+        <option value="all" selected>All</option>
+        <option value="active">Active</option>
+        <option value="completed">Completed</option>
+        <option value="overdue">Overdue</option>
+      </select>
+      <select id="filterCategory" aria-label="Filter by category">
+        <option value="all" selected>All categories</option>
+      </select>
+      <select id="filterPriority" aria-label="Filter by priority">
+        <option value="all" selected>All priorities</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <select id="sortOrder" aria-label="Sort order">
+        <option value="manual" selected>Manual order</option>
+        <option value="dueAsc">Due date ↑</option>
+        <option value="dueDesc">Due date ↓</option>
+        <option value="priority">Priority</option>
+        <option value="createdDesc">Recently added</option>
+      </select>
+    </section>
+
+    <section class="bulk-actions" aria-label="Bulk actions">
+      <div class="left">
+        <label><input type="checkbox" id="selectAll"> Select all</label>
+      </div>
+      <div class="right">
+        <button id="bulkComplete" class="btn secondary">Mark complete</button>
+        <button id="bulkDelete" class="btn danger">Delete selected</button>
+      </div>
+    </section>
+
+    <main class="task-list-wrapper" aria-live="polite">
+      <ul id="taskList" class="task-list" aria-label="Task list"></ul>
+      <p id="emptyState" class="empty">No tasks yet. Add your first task ✨</p>
+    </main>
+  </div>
+
+  <input type="file" id="importFile" accept="application/json" class="sr-only" />
+  <script src="script.js"></script>
+</body>
+</html>
